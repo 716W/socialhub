@@ -74,6 +74,9 @@ Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
         // Category Routes :-
         Route::post('categories', [CategoryController::class, 'store'])->name('categories.store');
         Route::post('tags', [TagController::class, 'store'])->name('tags.store');
+
+        // Importing Tags From CSV Route :-
+        Route::post("/tags/import", [TagController::class, 'import']);
     });
 
     // for test the current user just :-
