@@ -17,6 +17,7 @@ class UserResource extends JsonResource
             'id'         => $this->id,
             'name'       => $this->name,
             'email'      => $this->email,
+            'role'       => $this->role,
             'avatar_url' => $this->profile && $this->profile->avatar ? asset('storage/' . $this->profile->avatar) : null,
             'profile'    => $this->whenLoaded('profile', fn () => new ProfileResource($this->profile)),
         ];

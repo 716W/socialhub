@@ -23,6 +23,8 @@ class CommentRequest extends FormRequest
     {
         return [
             'content' => 'string|required|max:255',
+            'is_approved' => 'nullable|boolean',
+            'post_id' => 'required|exists:posts,id',
         ];
     }
 }

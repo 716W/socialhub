@@ -16,6 +16,9 @@ class PostResource extends JsonResource
     {
         return [
             'id' => $this->id , 
+            'title' => $this->title,
+            'slug' => $this->slug,
+            'status' => $this->status,
             'post_content' => $this->content ,
             'image_url' => $this->image ? asset('storage/' . $this->image) : null,
             'author' => [

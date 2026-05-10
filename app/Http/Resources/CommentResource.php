@@ -16,7 +16,9 @@ class CommentResource extends JsonResource
     {
         return [
             'id' => $this->id , 
+            'post_id' => $this->post_id,
             'content' => $this->content ,
+            'is_approved' => $this->is_approved,
             'author' => $this->user->name ,
             'commented_at' => $this->created_at->format('Y-m-d H:i') ,
         ];

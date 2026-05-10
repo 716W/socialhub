@@ -29,6 +29,7 @@ class UserRequest extends FormRequest
         return [
             'name'     => ($isUpdate ? 'sometimes|' : '') . 'required|string|max:255',
             'email'    => ($isUpdate ? 'sometimes|' : '') . 'required|email|unique:users,email' . ($userId ? ",{$userId}" : ''),
+            'role'     => 'nullable|in:admin,user',
             'password' => $isUpdate ? 'nullable|string|min:5|confirmed' : 'required|string|min:5|confirmed',
         ];
     }
